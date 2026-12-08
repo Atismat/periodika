@@ -1,0 +1,313 @@
+ Container periodika-db-1 Running 
+ Image periodika-tests Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 634B 0.1s done
+#1 DONE 0.1s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 535B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:22-bookworm-slim
+#3 DONE 1.2s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 81B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [build 1/7] FROM docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+#6 resolve docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb 0.0s done
+#6 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 1.70MB 0.1s done
+#5 DONE 0.2s
+
+#7 [build 2/7] WORKDIR /app
+#7 CACHED
+
+#8 [build 3/7] RUN corepack enable
+#8 CACHED
+
+#9 [build 4/7] COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+#9 CACHED
+
+#10 [build 5/7] RUN pnpm install --frozen-lockfile
+#10 CACHED
+
+#11 [build 6/7] COPY . .
+#11 DONE 0.1s
+
+#12 [build 7/7] RUN pnpm build
+#12 1.163 $ tsc --noEmit && vite build && esbuild server/index.ts --bundle --platform=node --format=esm --packages=external --outfile=dist/server.js
+#12 5.778 vite v6.4.6 building for production...
+#12 5.904 transforming...
+#12 7.531 ✓ 28 modules transformed.
+#12 7.844 rendering chunks...
+#12 7.863 computing gzip size...
+#12 7.876 ../dist/client/index.html                   0.40 kB │ gzip:  0.32 kB
+#12 7.876 ../dist/client/assets/index-CD10Bx6O.css    9.60 kB │ gzip:  2.96 kB
+#12 7.877 ../dist/client/assets/index-BCl4vqc5.js   239.68 kB │ gzip: 74.61 kB
+#12 7.877 ✓ built in 2.04s
+#12 7.928 
+#12 7.928   dist/server.js  19.0kb
+#12 7.928 
+#12 7.928 ⚡ Done in 8ms
+#12 DONE 8.0s
+
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers 9.4s done
+#13 exporting manifest sha256:356557122b4fdd85c470ef5d8cefed9486e24dcb415d1915af8bb342433fc98e 0.0s done
+#13 exporting config sha256:a8d73de7100c428fb1d62f259894c92f077cb56a415823e786ec4bf85e42c8f4 0.0s done
+#13 exporting attestation manifest sha256:320d4ed354f3530e99691806b10074b739bd098b3031ab591931de6952f40604 0.0s done
+#13 exporting manifest list sha256:ecc4832d7bf2d1b16f58d976098c0ba7930fe14d49802dcbb35e4766ef01dbcb
+#13 exporting manifest list sha256:ecc4832d7bf2d1b16f58d976098c0ba7930fe14d49802dcbb35e4766ef01dbcb 0.0s done
+#13 naming to docker.io/library/periodika-tests:latest done
+#13 unpacking to docker.io/library/periodika-tests:latest
+#13 unpacking to docker.io/library/periodika-tests:latest 3.1s done
+#13 DONE 12.7s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+ Image periodika-tests Built 
+ Container periodika-db-1 Waiting 
+ Container periodika-db-1 Healthy 
+ Container periodika-tests-run-4f0437106fa9 Creating 
+ Container periodika-tests-run-4f0437106fa9 Created 
+$ tsx --test tests/*.test.ts
+TAP version 13
+# Subtest: Состояние сервера и базы
+ok 1 - Состояние сервера и базы
+  ---
+  duration_ms: 657.279
+  type: 'test'
+  ...
+# Subtest: Публичный каталог и фильтр
+ok 2 - Публичный каталог и фильтр
+  ---
+  duration_ms: 16.2621
+  type: 'test'
+  ...
+# Subtest: Поиск по названию
+ok 3 - Поиск по названию
+  ---
+  duration_ms: 7.8667
+  type: 'test'
+  ...
+# Subtest: Некорректная страница каталога
+ok 4 - Некорректная страница каталога
+  ---
+  duration_ms: 9.8459
+  type: 'test'
+  ...
+# Subtest: Без авторизации подписки закрыты
+ok 5 - Без авторизации подписки закрыты
+  ---
+  duration_ms: 8.187
+  type: 'test'
+  ...
+# Subtest: Неверный пароль отклонён
+ok 6 - Неверный пароль отклонён
+  ---
+  duration_ms: 63.1216
+  type: 'test'
+  ...
+# Subtest: Повторная регистрация отклонена
+ok 7 - Повторная регистрация отклонена
+  ---
+  duration_ms: 80.3626
+  type: 'test'
+  ...
+# Subtest: Создание подписки и стоимость
+ok 8 - Создание подписки и стоимость
+  ---
+  duration_ms: 48.4666
+  type: 'test'
+  ...
+# Subtest: Дублирующая подписка отклонена
+ok 9 - Дублирующая подписка отклонена
+  ---
+  duration_ms: 20.2831
+  type: 'test'
+  ...
+# Subtest: Месяцы вне диапазона отклонены
+ok 10 - Месяцы вне диапазона отклонены
+  ---
+  duration_ms: 13.4139
+  type: 'test'
+  ...
+# Subtest: Дробный срок отклонён
+ok 11 - Дробный срок отклонён
+  ---
+  duration_ms: 12.3444
+  type: 'test'
+  ...
+# Subtest: Короткий адрес отклонён
+ok 12 - Короткий адрес отклонён
+  ---
+  duration_ms: 8.9689
+  type: 'test'
+  ...
+# Subtest: Неизвестное издание отклонено
+ok 13 - Неизвестное издание отклонено
+  ---
+  duration_ms: 15.2549
+  type: 'test'
+  ...
+# Subtest: Без ключа идемпотентности запрос отклонён
+ok 14 - Без ключа идемпотентности запрос отклонён
+  ---
+  duration_ms: 10.7521
+  type: 'test'
+  ...
+# Subtest: Повторный запрос возвращает тот же результат
+ok 15 - Повторный запрос возвращает тот же результат
+  ---
+  duration_ms: 32.5911
+  type: 'test'
+  ...
+# Subtest: Ключ с другим телом отклонён
+ok 16 - Ключ с другим телом отклонён
+  ---
+  duration_ms: 8.3795
+  type: 'test'
+  ...
+# Subtest: Чужую подписку нельзя продлить
+ok 17 - Чужую подписку нельзя продлить
+  ---
+  duration_ms: 10.8037
+  type: 'test'
+  ...
+# Subtest: Чужую историю нельзя прочитать
+ok 18 - Чужую историю нельзя прочитать
+  ---
+  duration_ms: 5.8691
+  type: 'test'
+  ...
+# Subtest: Читатель не меняет каталог
+ok 19 - Читатель не меняет каталог
+  ---
+  duration_ms: 5.5745
+  type: 'test'
+  ...
+# Subtest: Администратор обновляет цену
+ok 20 - Администратор обновляет цену
+  ---
+  duration_ms: 16.4945
+  type: 'test'
+  ...
+# Subtest: Продление использует текущую цену и сохраняет старую
+ok 21 - Продление использует текущую цену и сохраняет старую
+  ---
+  duration_ms: 18.5725
+  type: 'test'
+  ...
+# Subtest: Параллельные продления не теряются
+ok 22 - Параллельные продления не теряются
+  ---
+  duration_ms: 61.2226
+  type: 'test'
+  ...
+# Subtest: Параллельные повторы создают одно событие
+ok 23 - Параллельные повторы создают одно событие
+  ---
+  duration_ms: 31.411
+  type: 'test'
+  ...
+# Subtest: Отмена сохраняет историю, повтор не дублирует событие
+ok 24 - Отмена сохраняет историю, повтор не дублирует событие
+  ---
+  duration_ms: 29.5805
+  type: 'test'
+  ...
+# Subtest: Отменённую подписку нельзя продлить
+ok 25 - Отменённую подписку нельзя продлить
+  ---
+  duration_ms: 11.4344
+  type: 'test'
+  ...
+# Subtest: После отмены можно оформить заново
+ok 26 - После отмены можно оформить заново
+  ---
+  duration_ms: 26.6239
+  type: 'test'
+  ...
+# Subtest: Снятое с продажи издание недоступно
+ok 27 - Снятое с продажи издание недоступно
+  ---
+  duration_ms: 21.4289
+  type: 'test'
+  ...
+# Subtest: SQL-выражение в поиске остаётся строкой
+ok 28 - SQL-выражение в поиске остаётся строкой
+  ---
+  duration_ms: 9.1504
+  type: 'test'
+  ...
+# Subtest: Некорректный JSON возвращает 400
+ok 29 - Некорректный JSON возвращает 400
+  ---
+  duration_ms: 6.9495
+  type: 'test'
+  ...
+# Subtest: Ограничение CHECK действует в базе
+ok 30 - Ограничение CHECK действует в базе
+  ---
+  duration_ms: 7.236
+  type: 'test'
+  ...
+# Subtest: Выход отзывает токен
+ok 31 - Выход отзывает токен
+  ---
+  duration_ms: 13.1004
+  type: 'test'
+  ...
+# Subtest: Календарный срок 2026-01-31 + 1
+ok 32 - Календарный срок 2026-01-31 + 1
+  ---
+  duration_ms: 2.5291
+  type: 'test'
+  ...
+# Subtest: Календарный срок 2024-01-31 + 1
+ok 33 - Календарный срок 2024-01-31 + 1
+  ---
+  duration_ms: 0.306
+  type: 'test'
+  ...
+# Subtest: Календарный срок 2026-12-15 + 3
+ok 34 - Календарный срок 2026-12-15 + 3
+  ---
+  duration_ms: 0.1596
+  type: 'test'
+  ...
+# Subtest: Календарный срок 2024-02-29 + 12
+ok 35 - Календарный срок 2024-02-29 + 12
+  ---
+  duration_ms: 0.1333
+  type: 'test'
+  ...
+# Subtest: Истечение в исключающую дату окончания
+ok 36 - Истечение в исключающую дату окончания
+  ---
+  duration_ms: 0.414
+  type: 'test'
+  ...
+# Subtest: Отмена имеет приоритет над датой
+ok 37 - Отмена имеет приоритет над датой
+  ---
+  duration_ms: 0.1526
+  type: 'test'
+  ...
+1..37
+# tests 37
+# suites 0
+# pass 37
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2492.491199
