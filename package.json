@@ -1,0 +1,6 @@
+{
+  "name": "periodika-coursework", "version": "1.0.0", "private": true, "type": "module", "packageManager":"pnpm@11.25.0",
+  "scripts": {"build":"tsc --noEmit && vite build && esbuild server/index.ts --bundle --platform=node --format=esm --packages=external --outfile=dist/server.js", "start":"node dist/server.js", "test":"tsx --test tests/*.test.ts", "seed":"tsx server/seed.ts"},
+  "dependencies": {"express":"^5.1.0","pg":"^8.16.0","react":"^19.1.0","react-dom":"^19.1.0","helmet":"^8.1.0","zod":"^4.0.0"},
+  "devDependencies":{"@types/express":"^5.0.0","@types/pg":"^8.15.0","@types/react":"^19.1.0","@types/react-dom":"^19.1.0","@types/node":"^22.0.0","typescript":"^5.9.0","vite":"^6.3.0","esbuild":"^0.25.0","tsx":"^4.20.0"}
+}

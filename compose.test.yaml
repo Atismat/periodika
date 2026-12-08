@@ -1,0 +1,12 @@
+services:
+  tests:
+    profiles: [test]
+    build:
+      context: .
+      target: build
+    environment:
+      DATABASE_URL: postgresql://periodika:${DB_PASSWORD}@db:5432/periodika_test
+    command: [pnpm, test]
+    depends_on:
+      db:
+        condition: service_healthy
